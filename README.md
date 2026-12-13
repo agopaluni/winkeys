@@ -84,6 +84,8 @@ shortcuts. winkeys removes only what it added, and it restores any settings it b
 ./winkeys.command windows    # Windows shortcuts again
 ./winkeys.command status     # what's set up
 ./winkeys.command undo       # back to normal
+./tests/test.sh              # run the tests (safe: uses a throwaway fake home folder)
+./tests/demo.sh              # try the menu without changing anything on your Mac
 ```
 
 Everything is in the single file [`winkeys.command`](winkeys.command), a plain shell script you can read.
