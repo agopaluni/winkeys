@@ -7,7 +7,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 F="$ROOT/finder-cut.command" W="$ROOT/winkeys.command"
 FAKE=$(mktemp -d -t finder-cut-test)
-export HOME=$FAKE WINKEYS_DRY_RUN=1 WINKEYS_SKIP_APP_CHECK=1
+export HOME=$FAKE WINKEYS_DRY_RUN=1 WINKEYS_SKIP_APP_CHECK=1 WINKEYS_FAKE_KEYBOARDS="" WINKEYS_NO_PROMPT=1  # no separate keyboard
 trap 'rm -rf "$FAKE"' EXIT
 
 pass=0 fail=0
