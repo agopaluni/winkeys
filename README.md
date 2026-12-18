@@ -67,6 +67,30 @@ bash <(curl -fsSL https://raw.githubusercontent.com/agopaluni/winkeys/main/winke
 Run winkeys again (either way above) and pick **6) Undo everything**. Your Mac goes back to its normal
 shortcuts. winkeys removes only what it added, and it restores any settings it backed up.
 
+## Bonus: cut and paste files in Finder
+
+On Windows you cut a file with Ctrl+X and paste it somewhere else to move it. Finder doesn't do that.
+**finder-cut** adds it, and it works only inside Finder:
+
+| In Finder | What happens |
+|---|---|
+| **⌘X** on files (or **Ctrl+X** with winkeys) | They're marked as cut and a small "✂︎ Cut" message appears. Nothing moves yet. |
+| **⌘V** in another folder (or **Ctrl+V**) | They move there, using Finder's own *Move Item Here*. |
+| **Esc**, or copying something else | Cancels the cut. |
+
+Turn it on by pasting this into Terminal and picking 1:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/agopaluni/winkeys/main/finder-cut.command)
+```
+
+Or double-click **finder-cut.command** from the ZIP. To remove it, run it again and pick **3) Turn off**.
+
+- It needs Karabiner-Elements, the same free app as winkeys option 1. Without winkeys, it adds only ⌘X / ⌘V.
+- If you set up winkeys *after* finder-cut, run finder-cut again so Ctrl+X / Ctrl+V work too.
+- It doesn't work alongside winkeys option 2 (the Ctrl/⌘ swap).
+- While you're renaming a file, X copies the selected text instead of cutting it.
+
 ## Good to know
 
 - **Option 1:** Ctrl+← / → no longer switch between desktops. Use Ctrl+↑ or a three-finger swipe instead.
@@ -84,7 +108,9 @@ shortcuts. winkeys removes only what it added, and it restores any settings it b
 ./winkeys.command windows    # Windows shortcuts again
 ./winkeys.command status     # what's set up
 ./winkeys.command undo       # back to normal
+./finder-cut.command on      # Finder cut and paste (also: status, off)
 ./tests/test.sh              # run the tests (safe: uses a throwaway fake home folder)
+./tests/test-finder-cut.sh   # finder-cut's tests
 ./tests/demo.sh              # try the menu without changing anything on your Mac
 ```
 

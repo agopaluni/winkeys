@@ -261,6 +261,10 @@ install_karabiner() {
   echo "${D}A message on screen shows which one you're in. A restart switches back to Windows.${N}"
   echo "${D}Terminals, VMs and Remote Desktop are left alone, so Ctrl+C still interrupts there.${N}"
   echo "${D}Ctrl+←/→ no longer switch Spaces; use Ctrl+↑ (Mission Control) or a 3-finger swipe.${N}"
+  if [[ -f $KARABINER_CFG ]] && grep -qF "[finder-cut]" "$KARABINER_CFG" && ! grep -qF "Ctrl+X then Ctrl+V" "$KARABINER_CFG"; then
+    echo
+    warn "finder-cut is on: run it again so Ctrl+X / Ctrl+V cut and paste files in Finder too."
+  fi
 }
 
 # Sets the toggle variable directly (same effect as pressing the shortcut).
@@ -357,6 +361,9 @@ EOF
   echo "${D}browser tabs; switch apps with the far-left Ctrl key + Tab instead.${N}"
   echo "${D}In Terminal, interrupt with the key beside the space bar + C.${N}"
   echo "${D}This replaces any other key remapping set with hidutil.${N}"
+  if [[ -f $KARABINER_CFG ]] && grep -qF "[finder-cut]" "$KARABINER_CFG"; then
+    warn "finder-cut doesn't work in this mode. Turn it off with: finder-cut.command off"
+  fi
   echo
   echo "${B}To use normal Mac shortcuts for a while, run winkeys and pick 3.${N}"
 }
